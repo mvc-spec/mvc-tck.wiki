@@ -19,8 +19,11 @@ The release should be performed on a separate branch:
 
 Now update the relevant versions in the pom.xml:
 
-    mvn versions:set -DgenerateBackupPoms=false -DprocessAllModules=true -DnewVersion=${RELEASE_VERSION}
- 
+    mvn versions:set -DgenerateBackupPoms=false -DnewVersion=${RELEASE_VERSION}
+    cd sample
+    mvn versions:set -DgenerateBackupPoms=false -DnewVersion=${RELEASE_VERSION} 
+    cd -
+
 Then commit the changes and tag the result:
 
     git commit -am "Preparing ${RELEASE_VERSION} release"
@@ -38,7 +41,10 @@ Log into Sonatype OSS, then "close" and "release" the staging repository.
 
 The next step is to update the version for the next development iteration:
 
-    mvn versions:set -DgenerateBackupPoms=false -DprocessAllModules=true -DnewVersion=${DEVELOP_VERSION}
+    mvn versions:set -DgenerateBackupPoms=false -DnewVersion=${DEVELOP_VERSION}
+    cd sample
+    mvn versions:set -DgenerateBackupPoms=false -DnewVersion=${DEVELOP_VERSION}
+    cd -
     git commit -am "Preparing for next development iteration"
 
 Merge everything to master:
